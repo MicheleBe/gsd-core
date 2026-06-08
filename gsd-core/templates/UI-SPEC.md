@@ -1,11 +1,23 @@
 ---
+
 phase: {N}
 slug: {phase-slug}
 status: draft
+
 shadcn_initialized: false
 preset: none
+
 created: {date}
----
+reviewed_at: null
+
+skills:
+
+* {skill-name}
+
+skill_resolution:
+generated_at: {timestamp}
+source: skills.resolve ui-researcher
+------------------------------------
 
 # Phase {N} — UI Design Contract
 
@@ -15,13 +27,82 @@ created: {date}
 
 ## Design System
 
-| Property | Value |
-|----------|-------|
-| Tool | {shadcn / none} |
-| Preset | {preset string or "not applicable"} |
-| Component library | {radix / base-ui / none} |
-| Icon library | {library} |
-| Font | {font} |
+| Property                  | Value                                     |
+| ------------------------- | ----------------------------------------- |
+| Tool                      | {shadcn / none}                           |
+| Preset                    | {preset string or "not applicable"}       |
+| Design System Source      | {project / skill / manual}                |
+| Token Authority           | {tailwind.config.ts / theme.json / skill} |
+| Component Library         | {radix / base-ui / none}                  |
+| Icon Library              | {library}                                 |
+| Font                      | {font}                                    |
+| Custom Components Allowed | {yes / no}                                |
+
+---
+
+## Applied Skills
+
+| Skill   | Version   | Scope   | Rules Applied |
+| ------- | --------- | ------- | ------------- |
+| {skill} | {version} | {scope} | {rule files}  |
+
+### Skill-Imposed Constraints
+
+| Skill   | Constraint   |
+| ------- | ------------ |
+| {skill} | {constraint} |
+
+---
+
+## Approved Component Inventory
+
+### Standard Components
+
+| Category   | Component   | Source            |
+| ---------- | ----------- | ----------------- |
+| Inputs     | {component} | {shadcn / custom} |
+| Layout     | {component} | {shadcn / custom} |
+| Feedback   | {component} | {shadcn / custom} |
+| Navigation | {component} | {shadcn / custom} |
+
+### Custom Components
+
+| Component   | Purpose   | Justification                              |
+| ----------- | --------- | ------------------------------------------ |
+| {component} | {purpose} | {why standard components are insufficient} |
+
+If none:
+
+```text
+None
+```
+
+---
+
+## Visual Hierarchy
+
+### Primary Focal Point
+
+{what users should notice first}
+
+### Secondary Elements
+
+* {secondary element}
+* {secondary element}
+* {secondary element}
+
+### Visual Priority Order
+
+1. {highest priority element}
+2. {secondary element}
+3. {supporting content}
+4. {navigation or metadata}
+
+### Accessibility Notes
+
+* Icon-only actions require accessible labels.
+* Visual emphasis must not rely on color alone.
+* Focus states must remain visible at all times.
 
 ---
 
@@ -29,72 +110,227 @@ created: {date}
 
 Declared values (must be multiples of 4):
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| xs | 4px | Icon gaps, inline padding |
-| sm | 8px | Compact element spacing |
-| md | 16px | Default element spacing |
-| lg | 24px | Section padding |
-| xl | 32px | Layout gaps |
-| 2xl | 48px | Major section breaks |
-| 3xl | 64px | Page-level spacing |
+| Token | Value | Usage                     |
+| ----- | ----- | ------------------------- |
+| xs    | 4px   | Icon gaps, inline padding |
+| sm    | 8px   | Compact element spacing   |
+| md    | 16px  | Default element spacing   |
+| lg    | 24px  | Section padding           |
+| xl    | 32px  | Layout gaps               |
+| 2xl   | 48px  | Major section breaks      |
+| 3xl   | 64px  | Page-level spacing        |
 
-Exceptions: {list any, or "none"}
+### Exceptions
+
+{list any justified exceptions or "none"}
 
 ---
 
 ## Typography
 
-| Role | Size | Weight | Line Height |
-|------|------|--------|-------------|
-| Body | {px} | {weight} | {ratio} |
-| Label | {px} | {weight} | {ratio} |
-| Heading | {px} | {weight} | {ratio} |
-| Display | {px} | {weight} | {ratio} |
+Maximum:
+
+* 4 font sizes
+* 2 font weights
+
+| Role    | Size   | Weight | Line Height |
+| ------- | ------ | ------ | ----------- |
+| Body    | {16px} | {400}  | {1.5}       |
+| Label   | {14px} | {600}  | {1.4}       |
+| Heading | {20px} | {600}  | {1.2}       |
+| Display | {28px} | {600}  | {1.2}       |
+
+### Typography Rules
+
+* No additional font sizes without explicit approval.
+* No additional font weights without explicit approval.
+* Maintain a clear visual hierarchy.
+* Body text should prioritize readability over density.
 
 ---
 
-## Color
+## Color Contract
 
-| Role | Value | Usage |
-|------|-------|-------|
-| Dominant (60%) | {hex} | Background, surfaces |
-| Secondary (30%) | {hex} | Cards, sidebar, nav |
-| Accent (10%) | {hex} | {list specific elements only} |
-| Destructive | {hex} | Destructive actions only |
+### 60 / 30 / 10 Distribution
 
-Accent reserved for: {explicit list — never "all interactive elements"}
+| Role            | Value | Usage                       |
+| --------------- | ----- | --------------------------- |
+| Dominant (60%)  | {hex} | Background, surfaces        |
+| Secondary (30%) | {hex} | Cards, sidebars, navigation |
+| Accent (10%)    | {hex} | Primary emphasis only       |
+| Destructive     | {hex} | Destructive actions only    |
+
+### Accent Reserved For
+
+* Primary CTA
+* Active navigation item
+* Keyboard focus ring
+* Selected state indicators
+
+**Never use accent color for all interactive elements.**
+
+### Color Rules
+
+* Decorative colors require justification.
+* Destructive color may only indicate destructive actions.
+* Information hierarchy should remain understandable in grayscale.
+
+---
+
+## Accessibility Contract
+
+| Area                     | Requirement                 |
+| ------------------------ | --------------------------- |
+| Keyboard Navigation      | Required                    |
+| Visible Focus Indicators | Required                    |
+| Touch Targets            | Minimum 44px                |
+| Contrast Ratio           | WCAG AA                     |
+| Icon-only Actions        | Accessible label required   |
+| Error Messages           | Programmatically associated |
+| Form Validation          | Clear and descriptive       |
+| Screen Reader Support    | Required                    |
+
+### Accessibility Exceptions
+
+{none or documented exception}
 
 ---
 
 ## Copywriting Contract
 
-| Element | Copy |
-|---------|------|
-| Primary CTA | {specific verb + noun} |
-| Empty state heading | {copy} |
-| Empty state body | {copy + next step} |
-| Error state | {problem + solution path} |
-| Destructive confirmation | {action name}: {confirmation copy} |
+| Element                  | Copy                                    |
+| ------------------------ | --------------------------------------- |
+| Primary CTA              | {specific verb + noun}                  |
+| Empty State Heading      | {specific heading}                      |
+| Empty State Body         | {guidance + next step}                  |
+| Error State              | {problem description + recovery action} |
+| Destructive Confirmation | {action + confirmation copy}            |
+
+### Copywriting Rules
+
+* CTA labels must use verb + noun.
+* Avoid generic labels such as:
+
+  * Submit
+  * Save
+  * Cancel
+  * OK
+  * Click Here
+* Empty states must explain what to do next.
+* Error states must provide a recovery path.
 
 ---
 
 ## Registry Safety
 
-| Registry | Blocks Used | Safety Gate |
-|----------|-------------|-------------|
-| shadcn official | {list} | not required |
-| {third-party name} | {list} | shadcn view + diff required |
+| Registry               | Blocks Used | Safety Gate                      | Evidence     |
+| ---------------------- | ----------- | -------------------------------- | ------------ |
+| shadcn official        | {blocks}    | not required                     | n/a          |
+| {third-party registry} | {blocks}    | view passed / developer-approved | {YYYY-MM-DD} |
+
+### Registry Rules
+
+* Third-party registries require inspection before approval.
+* Blanket registry access is prohibited.
+* Every approved block must be explicitly listed.
+* Evidence must contain a review outcome and date.
+
+---
+
+## Executor Constraints
+
+### Must Use
+
+* Approved component inventory
+* Approved spacing scale
+* Approved typography scale
+* Approved color contract
+
+### Must Not Use
+
+* Arbitrary spacing values
+* Arbitrary font sizes
+* Arbitrary colors
+* Unapproved component libraries
+* Unapproved registries
+
+### Deviation Policy
+
+Any implementation deviation requires:
+
+1. Justification
+2. Summary.md entry
+3. Re-validation by checker
+4. Updated UI-SPEC if the design contract changes
+
+---
+
+## Traceability
+
+| Decision   | Source                              |
+| ---------- | ----------------------------------- |
+| {decision} | {user / context / skill / research} |
+| {decision} | {user / context / skill / research} |
+| {decision} | {user / context / skill / research} |
+
+### Source Categories
+
+* User Decision
+* CONTEXT.md
+* REQUIREMENTS.md
+* RESEARCH.md
+* Skill Constraint
+* Design System Default
 
 ---
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+### Core Quality Gates
 
-**Approval:** {pending / approved YYYY-MM-DD}
+- [ ] Dimension 1 — Copywriting: PASS
+- [ ] Dimension 2 — Visuals: PASS
+- [ ] Dimension 3 — Color: PASS
+- [ ] Dimension 4 — Typography: PASS
+- [ ] Dimension 5 — Spacing: PASS
+- [ ] Dimension 6 — Registry Safety: PASS
+- [ ] Dimension 7 — Design System Consistency: PASS
+
+### Skill Compliance
+
+- [ ] All mandatory skills resolved successfully
+- [ ] All skill-imposed constraints reflected
+- [ ] No conflicting skill requirements detected
+- [ ] Applied skills match resolution output
+
+### Accessibility Compliance
+
+- [ ] WCAG AA requirements satisfied
+- [ ] Keyboard navigation requirements defined
+- [ ] Focus indicators specified
+- [ ] Icon accessibility requirements specified
+
+### Executor Readiness
+
+- [ ] Component inventory complete
+- [ ] Visual hierarchy defined
+- [ ] No implementation-critical ambiguity remains
+
+### Traceability
+
+- [ ] Design decisions sourced
+- [ ] User decisions identified
+- [ ] Skill-derived constraints identified
+
+### Design Debt Assessment
+
+- [ ] No unresolved design questions remain
+- [ ] No blocking placeholders remain
+
+### Approval
+
+Status: {pending / approved}
+
+Approved By: {checker}
+Approval Date: {YYYY-MM-DD}
+Review Notes: {optional}

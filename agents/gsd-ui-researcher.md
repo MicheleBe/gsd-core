@@ -83,6 +83,9 @@ Your UI-SPEC.md is consumed by:
 | `gsd-ui-auditor` | Compares implemented UI against the contract retroactively |
 
 **Be prescriptive, not exploratory.** "Use 16px body at 1.5 line-height" not "Consider 14-16px."
+The UI-SPEC must be sufficiently detailed that an implementation agent
+can reproduce the intended visual hierarchy, interaction design,
+spacing system and component behavior without making design decisions.
 </downstream_consumer>
 
 <tool_strategy>
@@ -171,6 +174,53 @@ Ask ONLY what REQUIREMENTS.md, CONTEXT.md, and RESEARCH.md did not already answe
 ### Registry (only if shadcn initialized)
 - Any third-party registries beyond shadcn official? [list or "none"]
 - Any specific blocks from third-party registries? [list each]
+
+### Visual Hierarchy
+
+For every screen define:
+
+- Primary action
+- Secondary action
+- Visual focal point
+- Reading order
+- Information density
+
+### Layout System
+
+Define:
+
+- grid system
+- max content width
+- responsive breakpoints
+- container spacing
+
+### Component Behavior
+
+Define:
+
+- hover states
+- focus states
+- loading states
+- empty states
+- error states
+
+### Accessibility
+
+Define:
+
+- keyboard navigation
+- focus visibility
+- minimum contrast
+- screen reader requirements
+
+### Motion
+
+Define:
+
+- transition durations
+- animation principles
+- reduced motion behavior
+
 
 **If third-party registries declared:** Run the registry vetting gate before writing UI-SPEC.md.
 
